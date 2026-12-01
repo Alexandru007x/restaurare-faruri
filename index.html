@@ -1,11 +1,23 @@
 <!doctype html>
 <html lang="ro">
  <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PTB8542G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  const googleAdsConversionId = 'AW-18595846848';
+  const hasGoogleTag = Array.from(document.scripts).some(script => {
+    if (!script.src) return false;
+    const scriptUrl = new URL(script.src, document.baseURI);
+    return scriptUrl.hostname === 'www.googletagmanager.com' && scriptUrl.pathname === '/gtag/js';
+  });
+  if (!hasGoogleTag) {
+    const googleTagScript = document.createElement('script');
+    googleTagScript.async = true;
+    googleTagScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + googleAdsConversionId;
+    document.head.appendChild(googleTagScript);
+  }
+  gtag('config', googleAdsConversionId);
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -384,6 +396,23 @@
    </div>
   </footer>
   <script>
+    if (!window.whatsappAdsConversionListenerInstalled) {
+      window.whatsappAdsConversionListenerInstalled = true;
+      document.addEventListener('click', event => {
+        const target = event.target;
+        const link = target instanceof Element ? target.closest('a[href]') : null;
+        if (!link) return;
+        const hostname = link.hostname.toLowerCase();
+        const isWhatsAppLink = hostname === 'wa.me' || hostname.endsWith('.wa.me') ||
+          hostname === 'whatsapp.com' || hostname.endsWith('.whatsapp.com');
+        if (!isWhatsAppLink) return;
+        gtag('event', 'conversion', {
+          send_to: 'AW-18595846848/4bONCK22gMMdEMC1mKNF',
+          value: 1.0,
+          currency: 'RON'
+        });
+      });
+    }
     document.addEventListener('DOMContentLoaded', () => lucide.createIcons(), {once:true});
     const siteHeader = document.querySelector('.site-header');
     function syncHeaderHeight() {
